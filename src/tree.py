@@ -11,7 +11,7 @@ class Tree:
   def __print_leaf(self, leaf):
     if leaf:
       return f"{leaf}"
-    return "<empty>"
+    return "_"
 
   def is_leaf(self):
     return self.left == None and self.right == None
@@ -32,3 +32,37 @@ def build_tree(args):
     raise RuntimeError("Nodes must be tuples")
 
   return Tree(value, build_tree(right), build_tree(left))
+
+def sum_tree(t, deep_level=None):
+  if t == None:
+    return 0
+
+  if deep_level == None:
+    left_val = 0 if t.left == None else sum_tree(t.left)
+    right_val = 0 if t.right == None else sum_tree(t.right)
+    return t.val + left_val + right_val
+
+  if deep_level == 0:
+    return t.val
+
+  left_val = sum_tree(t.left, deep_level - 1)
+  right_val = sum_tree(t.right, deep_level - 1)
+  return left_val + right_val
+
+def tree_height(t):
+  if t == None:
+    return 0
+
+  if t.left == None and t.right == None:
+    return 0
+
+  return 1 + max(tree_height(t.left), tree_height(t.right))
+
+def number_of_nodes(t):
+  if t == None:
+    return 0
+  
+  if t.left == None and t.right == None:
+    return 1
+
+  return 1 + number_of_nodes(t.left) + number_of_nodes(t.right)
