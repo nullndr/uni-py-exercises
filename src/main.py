@@ -3,6 +3,7 @@
 from strings import *
 from tree import *
 from counter import *
+from matrix import *
 
 def trees():
   t = build_tree((1, 
@@ -95,9 +96,13 @@ def counter():
   c.incr()
   assert c.val == 1
 
+def matrix():
+  m = Matrix([0, 1, 2, 3], [0, 4, 5, 6], [0, 7, 8, 9])
+  print(m)
+  print(transpose(m))
 
 def main():
-  counter()
+  matrix()
   pass
 
 if __name__ == "__main__":
